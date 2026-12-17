@@ -21,6 +21,7 @@ horn-mute-analyzer/
 │  
 ├── training/  
 │   ├── common.py
+│   ├── analyze_errors.py
 │   ├── train_knn.py
 │   ├── train_random_forest.py
 │   └── train_svm.py
@@ -40,7 +41,7 @@ made by recording to prevent segments from the same recording appearing in both
 sets. The models are saved separately as `training/knn.joblib`,
 `training/random_forest.joblib`, and `training/svm_rbf.joblib`.
 
-To classify a compatible WAV recording with either trained model, run the
+To classify a compatible WAV recording with a trained model, run the
 matching script with `--predict`:
 
 ```text
@@ -48,3 +49,11 @@ python training/train_knn.py --predict data/audio/000001.wav
 python training/train_random_forest.py --predict data/audio/000001.wav
 python training/train_svm.py --predict data/audio/000001.wav
 ```
+
+To inspect errors across all trained models on the held-out recordings, run
+`python training/analyze_errors.py`. It prints confusion matrices, groups
+recordings by actual-to-predicted class, and summarizes pitch and loudness
+features for each group. Select one model with `--model`, for example
+`python training/analyze_errors.py --model training/svm_rbf.joblib`. Add
+`--output error_details.csv` to save the selected model's per-recording
+predictions and features for further analysis.
